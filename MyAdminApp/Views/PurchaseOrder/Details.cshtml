@@ -1,0 +1,43 @@
+﻿@model MyAdminApp.Models.PurchaseOrder
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-info text-white">
+            <h4>PO Details: @Model.PONumber</h4>
+        </div>
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-6">
+                    <strong>Vendor:</strong> @Model.Vendor?.Name <br />
+                    <strong>Date:</strong> @Model.PODate.ToString("dd MMMM yyyy")
+                </div>
+                <div class="col-6 text-end">
+                    <h5>Total: @Model.TotalAmount.ToString("N2")</h5>
+                </div>
+            </div>
+
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Material</th>
+                        <th>Qty</th>
+                        <th>Price</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td>@item.Barang?.Description</td>
+                            <td>@item.Quantity</td>
+                            <td>@item.UnitPrice.ToString("N2")</td>
+                            <td>@((item.Quantity * item.UnitPrice).ToString("N2"))</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
+</div>

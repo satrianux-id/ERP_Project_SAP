@@ -1,0 +1,41 @@
+﻿@model MyAdminApp.Models.Barang
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4>Create New Material (SAP Master Data)</h4>
+        </div>
+        <div class="card-body">
+            <form asp-action="Create">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="MaterialNumber" class="control-label">Material No (Contoh: MAT-1001)</label>
+                        <input asp-for="MaterialNumber" class="form-control" placeholder="Input Material Code..." />
+                        <span asp-validation-for="MaterialNumber" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="MaterialGroup" class="control-label">Material Group</label>
+                        <select asp-for="MaterialGroup" class="form-control">
+                            <option value="">-- Select Group --</option>
+                            <option value="RAW">Raw Material</option>
+                            <option value="FG">Finished Goods</option>
+                            <option value="SPARE">Sparepart</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Description" class="control-label"></label>
+                    <textarea asp-for="Description" class="form-control" rows="2"></textarea>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="UoM" class="control-label">Unit (UoM)</label>
+                        <input asp-for="UoM" class="form-control" placeholder="PC / KG / BOX" />
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-success">Save Material</button>
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </form>
+        </div>
+    </div>
+</div>

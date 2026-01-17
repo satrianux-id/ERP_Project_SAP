@@ -1,0 +1,38 @@
+﻿@model IEnumerable<MyAdminApp.Models.Barang>
+
+<div class="container-fluid mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Daftar Master Material SAP</h5>
+            <a asp-action="Create" class="btn btn-success btn-sm">Buat Materi Baru</a>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Nomor Material</th>
+                        <th>Keterangan</th>
+                        <th>Kelompok</th>
+                        <th>Stok</th>
+                        <th class="text-center">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td><strong>@item.MaterialNumber</strong></td>
+                            <td>@item.Description</td>
+                            <td><span class="badge bg-info">@item.MaterialGroup</span></td>
+                            <td><strong>@item.Stock.ToString("N2")</strong> @item.UoM</td>
+                            <td class="text-center">
+                                <a asp-action="Edit" asp-route-id="@item.MaterialNumber" class="btn btn-link btn-sm text-decoration-none">Edit</a> |
+                                <a asp-action="Delete" asp-route-id="@item.MaterialNumber" class="btn btn-link btn-sm text-danger text-decoration-none">Hapus</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,35 @@
+﻿@model MyAdminApp.Models.Barang
+
+<div class="card shadow">
+    <div class="card-header bg-warning">
+        <h5>Edit Material: @Model.MaterialNumber</h5>
+    </div>
+    <div class="card-body">
+        <form asp-controller="Barang" asp-action="Edit" asp-route-id="@Model.MaterialNumber" method="post">
+            @Html.AntiForgeryToken() <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <input type="hidden" asp-for="MaterialNumber" />
+            <div class="form-group mb-3">
+                <label>Nomor Material</label>
+                <input class="form-control bg-light" value="@Model.MaterialNumber" readonly />
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Description" class="control-label">Keterangan</label>
+                <input asp-for="Description" class="form-control" />
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="UoM" class="control-label"></label>
+                <input asp-for="UoM" class="form-control" />
+                <span asp-validation-for="UoM" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="btn btn-success">Update Data</button>
+                <a asp-action="Index" class="btn btn-secondary">Batal</a>
+            </div>
+        </form>
+    </div>
+</div>
